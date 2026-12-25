@@ -1,18 +1,10 @@
 name: Build Android APK
-on: [push]
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: unzip -o Shomare1shop.zip
-      - name: Move files to root if needed
-        run: |
-          if [ -d "مدیریت فروشگاه یکپارچه" ]; then
-            cp -r "مدیریت فروشگاه یکپارچه"/* .
-            cp -r "مدیریت فروشگاه یکپارچه"/.github . 2>/dev/null || true
-          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
