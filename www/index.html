@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>شماره ۱ شاپ</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bar:#34495a; --bar-dark:#263540; --bg:#eceff3; --card:#fafafa; --ink:#23303a; --muted:#7d8a96;
+  --orange:#f5a623; --blue:#2196f3; --red:#f44336; --green:#4caf50; --amber:#ff9800; --slate:#78909c; --brown:#8d6e63; --teal:#1de9b6; --purple:#7e57c2;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#1c242b;display:flex;justify-content:center;align-items:center;color:var(--ink);font-size:14px}
+button,input,textarea,select{font-family:inherit;font-size:inherit}
+.app{width:100%;max-width:440px;height:100%;max-height:900px;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media(min-width:500px){.app{border-radius:28px;height:94vh;box-shadow:0 20px 60px rgba(0,0,0,.5)}}
+
+/* header */
+.top{background:var(--bar);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.shop{display:flex;align-items:center;gap:10px;flex:1}
+.logo{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--orange);background:#fff;display:grid;place-items:center;flex-shrink:0}
+.shop b{display:block;font-size:15px}
+.shop small{display:flex;align-items:center;gap:5px;color:#cfd8de;font-size:12px}
+.plan{color:var(--orange)}
+.ib{background:none;border:0;color:#fff;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.ib:active{background:rgba(255,255,255,.12)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* body */
+.scroll{flex:1;overflow-y:auto;padding:12px 12px 20px}
+.tab{display:none}.tab.active{display:block;animation:f .2s}
+@keyframes f{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+.section-title{text-align:center;font-size:16px;font-weight:500;margin:22px 0 14px;display:flex;align-items:center;gap:12px;color:var(--ink)}
+.section-title::before,.section-title::after{content:"";flex:1;height:1px;background:#c9d0d7}
+.section-title.plain::before,.section-title.plain::after{display:none}
+.section-title.plain{justify-content:center}
+
+/* chart card */
+.panel{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.08);margin-bottom:12px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start}
+.ph h3{font-size:16px}
+.ph small{color:var(--muted);font-size:12px;display:block;margin-top:3px}
+.ph small .cur{color:var(--orange)}
+.chip{background:#e4e6e9;border-radius:20px;padding:8px 14px;font-size:12px;color:#555}
+.chart{margin-top:8px}
+.days{display:flex;color:var(--muted);font-size:11px;padding:0 2px}
+.days span{flex:1;text-align:center}
+.two{display:flex;justify-content:space-between;margin-top:16px}
+.two div small{color:var(--muted);font-size:12px;display:block}
+.two div b{font-size:20px;display:block;margin-top:6px}
+.two div:last-child{text-align:left}
+.sum-link{border-top:1px solid #e3e6e9;margin-top:14px;padding-top:12px;display:flex;justify-content:center;align-items:center;gap:8px;color:#555;cursor:pointer}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc{background:var(--card);border-radius:8px;padding:12px 12px 12px 8px;position:relative;cursor:pointer;display:flex;gap:8px;align-items:center;box-shadow:0 1px 2px rgba(0,0,0,.06);border-right:5px solid var(--c,transparent);min-height:68px}
+.mc:active{transform:scale(.98);background:#f0f2f4}
+.mc .t{flex:1;min-width:0}
+.mc b{display:block;font-size:14px;margin-bottom:3px}
+.mc small{color:var(--muted);font-size:11.5px;line-height:1.5;display:block}
+.mc .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--blue)) 15%,white);color:var(--c,var(--blue));flex-shrink:0}
+.mc .ico svg{width:22px;height:22px}
+.mc.big{grid-column:1/-1}
+.stack{display:flex;flex-direction:column;gap:10px}
+
+/* lists */
+.search{position:relative;margin-bottom:10px}
+.search input{width:100%;padding:12px 44px 12px 14px;border:0;border-radius:10px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.08);outline:none}
+.search svg{position:absolute;right:13px;top:12px;color:var(--muted)}
+.chips{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto}
+.chips button{border:0;background:#dde2e7;border-radius:20px;padding:7px 16px;white-space:nowrap;cursor:pointer;color:#445}
+.chips button.on{background:var(--bar);color:#fff}
+.item{background:var(--card);border-radius:10px;padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex-shrink:0}
+.item .t{flex:1;min-width:0}
+.item b{display:block;margin-bottom:3px}
+.item small{color:var(--muted);font-size:12px}
+.end{text-align:left}
+.end b{font-size:13px;margin:0}
+.dbt{color:var(--red)}.crd{color:var(--green)}.ok{color:var(--muted)}
+.badge{font-size:11px;padding:2px 9px;border-radius:12px;display:inline-block}
+.bg-g{background:#e3f4e4;color:#2e7d32}.bg-r{background:#fde4e2;color:#c62828}.bg-a{background:#fff0d6;color:#b26a00}
+.fab{position:absolute;left:16px;bottom:88px;width:56px;height:56px;border-radius:50%;background:var(--orange);color:#fff;border:0;box-shadow:0 4px 12px rgba(245,166,35,.5);display:grid;place-items:center;cursor:pointer;z-index:4}
+.fab svg{width:26px;height:26px;stroke-width:2.4}
+.pimg{width:46px;height:46px;border-radius:10px;background:#e7eef5;display:grid;place-items:center;color:var(--bar);flex-shrink:0}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:10px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.stat small{color:var(--muted);font-size:12px}.stat b{display:block;font-size:17px;margin-top:4px}
+
+/* bottom nav */
+.nav{background:var(--bar);display:flex;flex-shrink:0;padding:6px 0 8px}
+.nav button{flex:1;background:none;border:0;color:#aab6c0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:12px;cursor:pointer}
+.nav button.on{color:var(--orange)}
+.nav svg{width:25px;height:25px}
+
+/* ===== رسیدها (Receipts) ===== */
+.receipt-page{padding-bottom:86px}
+.receipt-toolbar{display:flex;align-items:center;gap:10px;margin:2px 0 18px}
+.receipt-brand{background:#318fda;color:#fff;border:0;border-radius:28px;padding:13px 17px;display:flex;align-items:center;gap:9px;font:inherit;font-weight:700;flex:1;min-width:0;cursor:pointer}
+.receipt-tools{display:flex;gap:8px}
+.receipt-tools button{border:0;border-radius:50%;width:48px;height:48px;background:#e7e5e9;color:#46505a;font-size:23px;cursor:pointer}
+.receipt-card{background:#e9e7e9;border-radius:23px;margin:0 0 13px;min-height:180px;padding:15px 16px 18px;position:relative;overflow:hidden;cursor:pointer;transition:transform .12s}
+.receipt-card:active{transform:scale(.985)}
+.receipt-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#59606b;font-weight:500;font-size:13px;padding-right:4px;padding-left:58px;min-height:22px}
+.receipt-meta .date{margin-right:auto}
+.receipt-status{position:absolute;top:0;left:0;width:44px;height:46px;border-radius:0 0 17px 0;background:#24a64b;color:white;display:grid;place-items:center;font-size:22px}
+.receipt-status.blue{background:#087de0}
+.receipt-status.gray{background:#78858a}
+.receipt-status.orange{background:#e69a27}
+.receipt-info{text-align:right;padding:25px 3px 0}
+.receipt-info b{display:block;font-size:18px;margin-bottom:20px;color:#555965}
+.receipt-info .phone{font-size:15px;color:#59606b;margin-bottom:20px;direction:ltr;display:block;text-align:right}
+.receipt-info .device{font-size:15px;color:#59606b;line-height:1.8}
+.receipt-fab{position:sticky;bottom:8px;margin:8px 3px 0;width:calc(100% - 6px);border:0;border-radius:38px;background:#318fda;color:white;padding:17px 18px;font:inherit;font-weight:700;box-shadow:0 8px 20px #0002;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.receipt-fab span:first-child{width:54px;height:54px;border-radius:50%;background:#0862b4;display:grid;place-items:center;font-size:30px;margin:-8px 0 -8px -7px}
+
+.receipt-overlay{display:none;position:absolute;inset:0;z-index:35;background:#318fda;flex-direction:column;padding:18px 14px 20px;overflow:auto}
+.receipt-overlay.show{display:flex}
+.receipt-back{align-self:flex-end;width:54px;height:54px;border:0;border-radius:50%;background:#f5f5f5;color:#46505a;font-size:30px;margin:0 2px 18px;cursor:pointer}
+.receipt-form-card{background:#fff;border-radius:24px;padding:20px 17px 22px;flex:1;overflow:auto}
+.receipt-form-title{text-align:center;color:#34495a;font-size:18px;font-weight:bold;margin:4px 0 22px}
+.receipt-input{margin:0 0 22px}
+.receipt-input label{display:block;font-size:14px;margin:0 4px 8px;color:#30343a}
+.receipt-input input,.receipt-input textarea{width:100%;height:58px;border:1.5px solid #e0e1e3;border-radius:34px;background:#fbfbfb;padding:0 18px;font:inherit;font-size:15px;outline:none}
+.receipt-input textarea{height:88px;padding:15px 18px;resize:vertical;border-radius:20px}
+.receipt-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.receipt-separator{height:2px;background:#eee;margin:10px 4px 28px}
+.receipt-items-heading{font-size:14px;font-weight:bold;color:#34495a;margin:0 2px 9px}
+.receipt-device-card{background:#f5f7f9;border:1px solid #dfe5eb;border-radius:12px;padding:9px 10px;margin:0 0 8px;position:relative}
+.receipt-device-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#34495a;font-weight:bold;font-size:13px;min-height:30px}
+.receipt-device-title{display:flex;align-items:center;gap:7px;flex:1;min-width:0;border:0;background:transparent;color:#34495a;text-align:right;font:inherit;padding:2px 0;cursor:pointer}
+.receipt-device-title .device-title-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.receipt-device-title .chevron{color:#7d8a96;font-size:12px}
+.receipt-device-top .device-remove{border:0;background:#ffe8e8;color:#c33;border-radius:16px;padding:5px 8px;font:inherit;font-size:10px;cursor:pointer}
+.receipt-device-fields{padding-top:7px}
+.receipt-device-card .receipt-input{margin:0 0 9px}
+.receipt-device-card .receipt-input label{font-size:11px;margin:0 3px 4px;color:#687784}
+.receipt-device-card .receipt-input input{height:40px;padding:0 12px;font-size:13px;border-radius:9px}
+.receipt-device-card .receipt-input textarea{height:55px;min-height:55px;padding:9px 12px;font-size:13px;border-radius:9px}
+.receipt-device-actions{display:flex;align-items:center;gap:8px;margin:3px 0 2px}
+.receipt-device-save{border:0;border-radius:20px;background:#168b52;color:#fff;padding:9px 17px;font:inherit;font-size:12px;font-weight:bold;cursor:pointer}
+.receipt-add-device{width:100%;border:1.5px dashed #1685d0;background:#eef7ff;color:#0876bd;border-radius:24px;padding:10px;font:inherit;font-size:13px;font-weight:bold;margin:0 0 12px;cursor:pointer}
+.receipt-total-line{display:flex;justify-content:space-between;align-items:center;background:#eaf3fb;color:#34495a;border-radius:10px;padding:11px;margin:3px 0 14px;font-size:12px}
+.receipt-total-line strong{font-size:14px;color:#0876bd}
+.receipt-form-bottom{position:sticky;bottom:0;background:#fff;display:flex;justify-content:center;gap:35px;padding:12px 0 0}
+.receipt-form-bottom button{width:55px;height:55px;border:0;border-radius:50%;background:#eee;color:#58606b;font-size:22px;cursor:pointer}
+.receipt-form-bottom button.selected{background:#087de0;color:#fff}
+
+.edit-receipt-title{text-align:center;color:#34495a;font-size:18px;font-weight:bold;margin:4px 0 6px}
+.edit-receipt-number{text-align:center;color:#7d8a96;font-size:12px;margin-bottom:18px}
+.edit-receipt-actions{display:flex;gap:10px;margin-top:18px}
+.edit-receipt-actions button{flex:1;border:0;border-radius:26px;padding:14px;font:inherit;font-weight:bold;cursor:pointer}
+.edit-receipt-actions .save{background:var(--orange);color:#1d252a}
+.edit-receipt-actions .cancel{background:#e2e6e9;color:#34495a}
+.edit-receipt-actions .delete{background:#ffe8e8;color:#c33;flex:0 0 auto;padding:14px 18px}
+
+/* modal */
+.modalback{display:none;position:absolute;inset:0;background:#10182099;align-items:flex-end;z-index:50}
+.modalback.show{display:flex}
+.modal{background:#f8f9fa;border-radius:18px 18px 0 0;padding:18px;width:100%}
+.modal h3{margin-bottom:12px}
+.field{margin:10px 0}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea{width:100%;padding:10px;border:1px solid #d7dde2;border-radius:8px;font:inherit}
+.modal .action{width:100%;margin-top:8px}
+.action{border:0;background:var(--orange);color:#fff;padding:10px 14px;border-radius:9px;font:inherit;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+ <symbol id="dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><circle cx="19" cy="19" r="1.7"/></symbol>
+ <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/></symbol>
+ <symbol id="shop" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9v11h18V9M3 9c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9 20v-6h6v6"/></symbol>
+ <symbol id="wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14.5h.01"/></symbol>
+ <symbol id="report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></symbol>
+ <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></symbol>
+ <symbol id="sell" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+ <symbol id="in" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M12 21v-1M9 3l3 3 3-3"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M9 21l3-3 3 3"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h3M15 15l1.5 1.5L19 13"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12H8"/></symbol>
+ <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+ <symbol id="tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.5-.5-2.2z"/></symbol>
+ <symbol id="truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8M6 19a1.8 1.8 0 1 0 0-.01M17 19a1.8 1.8 0 1 0 0-.01"/></symbol>
+ <symbol id="team" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM4 17a3 3 0 0 1 3-3h12"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></symbol>
+ <symbol id="bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
+ <symbol id="trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+ <symbol id="pie" viewBox="0 0 24 24"><path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 3a9 9 0 0 1 6 6h-6z"/></symbol>
+ <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6M9 16h4"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="shop">
+      <div class="logo"><svg class="i" style="color:#e5484d;stroke-width:2.2"><use href="#scissors"/></svg></div>
+      <div><b>شماره ۱ شاپ</b><small><span class="plan">◆</span> مدیر فروشگاه</small></div>
+    </div>
+    <button class="ib"><svg class="i"><use href="#chev"/></svg></button>
+    <button class="ib"><svg class="i"><use href="#mail"/></svg></button>
+    <button class="ib"><svg class="i" style="fill:#fff;stroke:none"><use href="#dots"/></svg></button>
+  </header>
+
+  <div class="scroll" id="scroll">
+
+  <!-- پیشخوان -->
+  <div class="tab active" id="t-home">
+    <div class="panel">
+      <div class="ph">
+        <div><h3>نمودار فروش هفتگی</h3><small><span class="cur">هفته فعلی</span> ، هفته قبلی</small></div>
+        <div style="text-align:left"><small style="margin:0">سه‌شنبه</small><small style="margin:0">۳ آذر ۱۴۰۵</small></div>
+      </div>
+      <div class="chart">
+        <svg viewBox="0 0 340 140" width="100%">
+          <g stroke="#e3e6e9"><line x1="310" y1="5" x2="310" y2="120"/><line x1="258" y1="5" x2="258" y2="120"/><line x1="206" y1="5" x2="206" y2="120"/><line x1="154" y1="5" x2="154" y2="120"/><line x1="102" y1="5" x2="102" y2="120"/><line x1="50" y1="5" x2="50" y2="120"/></g>
+          <line x1="8" y1="120" x2="332" y2="120" stroke="#aab"/>
+          <polyline fill="none" stroke="#222" stroke-width="2.2" points="310,95 258,105 206,92 154,88 102,52 50,100 8,118"/>
+          <g fill="#222"><rect x="302" y="88" width="14" height="14"/><rect x="251" y="98" width="14" height="14"/><rect x="199" y="86" width="14" height="14"/><rect x="147" y="81" width="14" height="14"/><rect x="95" y="45" width="14" height="14"/><rect x="43" y="93" width="14" height="14"/></g>
+          <polyline fill="none" stroke="var(--orange)" stroke-width="2.2" points="310,20 258,100 206,95 154,120"/>
+          <g fill="var(--orange)"><circle cx="310" cy="20" r="8"/><circle cx="258" cy="100" r="8"/><circle cx="206" cy="95" r="8"/><circle cx="154" cy="120" r="8"/></g>
+        </svg>
+        <div class="days"><span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span></div>
+      </div>
+      <div class="two">
+        <div><small>فروش امروز (تومان)</small><b>۰</b></div>
+        <div><small>فروش دیروز (تومان)</small><b>۱۹,۰۵۰,۰۰۰</b></div>
+      </div>
+      <div class="sum-link"><svg class="i"><use href="#eye"/></svg>خلاصه امروز</div>
+    </div>
+
+    <div class="section-title plain">منوی دسترسی سریع</div>
+    <div class="grid2">
+      <div class="mc" style="--c:var(--blue)" onclick="modal('فروش جدید')"><div class="ico"><svg class="i"><use href="#sell"/></svg></div><div class="t"><b>فروش جدید</b><small>فروش داشتید؟ از این بخش ثبت کنید.</small></div></div>
+      <div class="mc" style="--c:var(--red)" onclick="modal('خرید جدید')"><div class="ico"><svg class="i"><use href="#cart"/></svg></div><div class="t"><b>خرید جدید</b><small>خرید کردید؟ از این بخش ثبت کنید.</small></div></div>
+      <div class="mc" style="--c:var(--green)" onclick="modal('دریافتی جدید')"><div class="ico"><svg class="i"><use href="#in"/></svg></div><div class="t"><b>دریافتی جدید</b><small>دریافتی داشتید؟ از این بخش ثبت کنید.</small></div></div>
+      <div class="mc" style="--c:var(--amber)" onclick="modal('پرداخت جدید')"><div class="ico"><svg class="i"><use href="#out"/></svg></div><div class="t"><b>پرداخت جدید</b><small>پرداخت کردید؟ از این بخش ثبت کنید.</small></div></div>
+      <div class="mc" style="--c:var(--green)" onclick="modal('چک دریافتی')"><div class="ico"><svg class="i"><use href="#check"/></svg></div><div class="t"><b>چک دریافتی</b><small>چک دریافت کردید؟ ثبت کنید.</small></div></div>
+      <div class="mc" style="--c:var(--amber)" onclick="modal('چک پرداختی')"><div class="ico"><svg class="i"><use href="#check"/></svg></div><div class="t"><b>چک پرداختی</b><small>چک پرداختید؟ ثبت کنید.</small></div></div>
+      <div class="mc" style="--c:var(--slate)" onclick="modal('برگشت از فروش')"><div class="ico"><svg class="i"><use href="#undo"/></svg></div><div class="t"><b>برگشت از فروش</b><small>کالا برگشت داده شده؟</small></div></div>
+      <div class="mc" style="--c:var(--brown)" onclick="modal('برگشت از خرید')"><div class="ico"><svg class="i"><use href="#undo"/></svg></div><div class="t"><b>برگشت از خرید</b><small>کالا برگشت دادید؟</small></div></div>
+      <div class="mc" style="--c:#b0b7bd" onclick="modal('پیش فاکتور')"><div class="ico"><svg class="i"><use href="#doc"/></svg></div><div class="t"><b>پیش فاکتور</b><small>ثبت پیش فاکتور جدید</small></div></div>
+      <div class="mc" style="--c:#b0b7bd" onclick="modal('ابزارها')"><div class="ico"><svg class="i"><use href="#tool"/></svg></div><div class="t"><b>ابزارها</b></div></div>
+    </div>
+
+    <div class="section-title plain">لیست‌ها</div>
+    <div class="stack">
+      <div class="mc" style="--c:var(--blue)" onclick="go('receipts')"><div class="t"><b>رسیدهای تعمیرات</b><small>پذیرش و مدیریت رسید دستگاه‌ها</small></div><div class="ico"><svg class="i"><use href="#receipt"/></svg></div></div>
+      <div class="mc" style="--c:var(--red)" onclick="modal('خریدها')"><div class="t"><b>خریدها</b><small>لیست خریدهای ثبت شده</small></div><div class="ico"><svg class="i"><use href="#cart"/></svg></div></div>
+      <div class="mc" style="--c:var(--green)" onclick="modal('دریافتی‌ها')"><div class="t"><b>دریافتی‌ها</b><small>لیست دریافتی‌های ثبت شده</small></div><div class="ico"><svg class="i"><use href="#in"/></svg></div></div>
+      <div class="mc" style="--c:var(--amber)" onclick="modal('پرداخت‌ها')"><div class="t"><b>پرداخت‌ها</b><small>لیست پرداخت‌های ثبت شده</small></div><div class="ico"><svg class="i"><use href="#out"/></svg></div></div>
+      <div class="mc" style="--c:var(--slate)" onclick="modal('برگشت از فروش‌ها')"><div class="t"><b>برگشت از فروش</b><small>لیست برگشت از فروش‌های ثبت شده</small></div><div class="ico"><svg class="i"><use href="#undo"/></svg></div></div>
+      <div class="mc" style="--c:var(--brown)" onclick="modal('برگشت از خریدها')"><div class="t"><b>برگشت از خریدها</b><small>لیست برگشت از خریدهای ثبت شده</small></div><div class="ico"><svg class="i"><use href="#undo"/></svg></div></div>
+      <div class="mc" style="--c:#b0b7bd" onclick="modal('پیش فاکتورها')"><div class="t"><b>پیش فاکتورها</b><small>لیست پیش‌فاکتورهای ثبت شده</small></div><div class="ico"><svg class="i"><use href="#doc"/></svg></div></div>
+      <div class="mc" style="--c:#b0b7bd" onclick="modal('آخرین تغییرات')"><div class="t"><b>لیست آخرین تغییرات</b><small>لیست اطلاعات ثبت شده، ویرایش شده یا حذف شده</small></div><div class="ico"><svg class="i"><use href="#list"/></svg></div></div>
+    </div>
+
+    <div class="section-title" style="margin-top:26px">خدمات</div>
+    <div class="stack">
+      <div class="mc" style="--c:transparent" onclick="modal('خدمات')"><div class="t"><b>خدمات</b><small>لیست خدمات ثبت شده</small></div><div class="ico" style="--c:var(--orange)"><svg class="i"><use href="#tool"/></svg></div></div>
+      <div class="mc" style="--c:transparent" onclick="modal('هزینه‌های فاکتور')"><div class="t"><b>هزینه‌های فاکتور</b><small>لیست هزینه‌های فاکتور (هزینه ارسال و …)</small></div><div class="ico" style="--c:var(--purple)"><svg class="i"><use href="#truck"/></svg></div></div>
+    </div>
+
+    <div class="section-title" style="margin-top:26px">افزونه‌ها</div>
+    <div class="stack">
+      <div class="mc" style="--c:var(--teal)" onclick="modal('مدیریت کارکنان')"><div class="t"><b>مدیریت کارکنان</b><small>لیست کارکنان</small></div><div class="ico" style="--c:var(--teal)"><svg class="i"><use href="#team"/></svg></div></div>
+      <div class="mc" style="--c:var(--blue)" onclick="modal('کاتالوگ کالا')"><div class="t"><b>کاتالوگ کالا</b><small>ساخت کاتالوگ کالا برای سفارش‌گیری سریع‌تر</small></div><div class="ico" style="--c:var(--blue)"><svg class="i"><use href="#book"/></svg></div></div>
+      <div class="mc" style="--c:var(--blue)" onclick="modal('سفارشات')"><div class="t"><b>سفارشات</b><small>لیست سفارشات ثبت شده - ثبت سفارش جدید با کاتالوگ</small></div><div class="ico" style="--c:var(--blue)"><svg class="i"><use href="#list"/></svg></div></div>
+    </div>
+  </div>
+
+  <!-- اشخاص -->
+  <div class="tab" id="t-people">
+    <div class="stat-row"><div class="stat"><small>جمع بدهکاران</small><b class="dbt">۷۲,۱۰۰,۰۰۰</b></div><div class="stat"><small>جمع بستانکاران</small><b class="crd">۱۴,۵۰۰,۰۰۰</b></div></div>
+    <div class="search"><svg class="i"><use href="#search"/></svg><input placeholder="جستجوی نام یا شماره موبایل"></div>
+    <div class="chips"><button class="on">همه</button><button>بدهکار</button><button>بستانکار</button><button>مشتری</button><button>تأمین‌کننده</button></div>
+    <div class="item"><div class="av" style="background:#2196f3">آ</div><div class="t"><b>سالن مردانه آریا</b><small>۰۹۱۹۳۳۳۴۴۵۵</small></div><div class="end"><b class="dbt">۱۲,۶۰۰,۰۰۰</b><span class="badge bg-r">بدهکار</span></div></div>
+    <div class="item"><div class="av" style="background:#4caf50">ر</div><div class="t"><b>آرایشگاه رز</b><small>۰۹۱۲۱۱۱۲۲۳۳</small></div><div class="end"><b class="ok">۰</b><span class="badge bg-g">تسویه</span></div></div>
+    <div class="item"><div class="av" style="background:#ff9800">ع</div><div class="t"><b>علی کریمی</b><small>۰۹۳۵۵۵۵۶۶۷۷</small></div><div class="end"><b class="dbt">۱,۹۰۰,۰۰۰</b><span class="badge bg-a">سررسید گذشته</span></div></div>
+    <div class="item"><div class="av" style="background:#7e57c2">پ</div><div class="t"><b>پخش ابزار برش</b><small>تأمین‌کننده</small></div><div class="end"><b class="crd">۱۴,۵۰۰,۰۰۰</b><span class="badge bg-g">بستانکار</span></div></div>
+    <div class="item"><div class="av" style="background:#26a69a">م</div><div class="t"><b>آکادمی مو نگار</b><small>۰۲۱۸۸۷۷۶۶۵۵</small></div><div class="end"><b class="ok">۰</b><span class="badge bg-g">تسویه</span></div></div>
+    <button class="fab" onclick="modal('افزودن شخص جدید')"><svg class="i"><use href="#plus"/></svg></button>
+  </div>
+
+  <!-- کالاها -->
+  <div class="tab" id="t-products">
+    <div class="stat-row"><div class="stat"><small>تعداد اقلام</small><b>۱۸۶ قلم</b></div><div class="stat"><small>ارزش انبار (تومان)</small><b>۶۴۲,۰۰۰,۰۰۰</b></div></div>
+    <div class="search"><svg class="i"><use href="#search"/></svg><input placeholder="جستجوی نام یا کد کالا"></div>
+    <div class="chips"><button class="on">همه</button><button>قیچی و تیغ</button><button>ماشین اصلاح</button><button>سشوار</button><button>مواد مصرفی</button><button>رو به اتمام</button></div>
+    <div class="item"><div class="pimg"><svg class="i"><use href="#scissors"/></svg></div><div class="t"><b>قیچی کوتاهی ۶ اینچ</b><small>کد SC-101</small></div><div class="end"><b>۱,۴۵۰,۰۰۰</b><span class="badge bg-a">۶ عدد</span></div></div>
+    <div class="item"><div class="pimg"><svg class="i"><use href="#sell"/></svg></div><div class="t"><b>ماشین اصلاح حرفه‌ای</b><small>کد CL-210</small></div><div class="end"><b>۴,۱۰۰,۰۰۰</b><span class="badge bg-r">۲ عدد</span></div></div>
+    <div class="item"><div class="pimg"><svg class="i"><use href="#sell"/></svg></div><div class="t"><b>سشوار ۲۴۰۰ وات</b><small>کد HD-330</small></div><div class="end"><b>۲,۳۰۰,۰۰۰</b><span class="badge bg-g">۱۸ عدد</span></div></div>
+    <div class="item"><div class="pimg"><svg class="i"><use href="#sell"/></svg></div><div class="t"><b>صندلی آرایشگاه هیدرولیک</b><small>کد CH-501</small></div><div class="end"><b>۱۱,۲۰۰,۰۰۰</b><span class="badge bg-g">۵ عدد</span></div></div>
+    <div class="item"><div class="pimg"><svg class="i"><use href="#sell"/></svg></div><div class="t"><b>تیغ یدک (پک ۱۰ تایی)</b><small>کد BL-045</small></div><div class="end"><b>۱۴۰,۰۰۰</b><span class="badge bg-r">۵ عدد</span></div></div>
+    <div class="item"><div class="pimg"><svg class="i"><use href="#sell"/></svg></div><div class="t"><b>شامپو سر شست‌وشو ۱ لیتری</b><small>کد SH-120</small></div><div class="end"><b>۱۸۵,۰۰۰</b><span class="badge bg-g">۴۰ عدد</span></div></div>
+    <button class="fab" onclick="modal('افزودن کالای جدید')"><svg class="i"><use href="#plus"/></svg></button>
+  </div>
+
+  <!-- رسیدها -->
+  <div class="tab receipt-page" id="t-receipts">
+    <div class="receipt-toolbar">
+      <button class="receipt-brand" onclick="modal('فهرست تعمیرات')"><span>🧾</span><span>تعمیرات و پذیرش دستگاه</span></button>
+      <div class="receipt-tools">
+        <button onclick="document.getElementById('receiptSearch').focus()" aria-label="جستجو">⌕</button>
+        <button onclick="modal('فیلتر رسیدها')" aria-label="فیلتر">▽</button>
+        <button onclick="modal('ابزارهای رسید')" aria-label="ابزارها">▦</button>
+      </div>
+    </div>
+    <div class="search"><svg class="i"><use href="#search"/></svg><input id="receiptSearch" placeholder="جستجوی شماره رسید، مشتری یا موبایل"></div>
+    <div id="receiptList"></div>
+    <button class="receipt-fab" onclick="openNewReceipt()"><span>＋</span><span>افزودن رسید جدید</span></button>
+  </div>
+
+  <!-- امور مالی -->
+  <div class="tab" id="t-finance">
+    <div class="stat-row"><div class="stat"><small>موجودی صندوق</small><b class="crd">۸,۳۰۰,۰۰۰</b></div><div class="stat"><small>موجودی بانک</small><b>۴۶,۸۰۰,۰۰۰</b></div></div>
+    <div class="section-title plain" style="margin-top:8px">ثبت تراکنش</div>
+    <div class="grid2">
+      <div class="mc" style="--c:var(--green)" onclick="modal('دریافتی جدید')"><div class="ico"><svg class="i"><use href="#in"/></svg></div><div class="t"><b>دریافتی جدید</b><small>ثبت دریافت وجه</small></div></div>
+      <div class="mc" style="--c:var(--amber)" onclick="modal('پرداخت جدید')"><div class="ico"><svg class="i"><use href="#out"/></svg></div><div class="t"><b>پرداخت جدید</b><small>ثبت پرداخت وجه</small></div></div>
+    </div>
+    <div class="section-title plain">مدیریت مالی</div>
+    <div class="stack">
+      <div class="mc" style="--c:var(--blue)" onclick="modal('صندوق‌ها و بانک‌ها')"><div class="t"><b>صندوق‌ها و بانک‌ها</b><small>مدیریت حساب‌های بانکی و کارتخوان</small></div><div class="ico"><svg class="i"><use href="#bank"/></svg></div></div>
+      <div class="mc" style="--c:var(--green)" onclick="modal('چک‌های دریافتی')"><div class="t"><b>چک‌های دریافتی</b><small>۳ چک در انتظار وصول</small></div><div class="ico"><svg class="i"><use href="#check"/></svg></div></div>
+      <div class="mc" style="--c:var(--amber)" onclick="modal('چک‌های پرداختی')"><div class="t"><b>چک‌های پرداختی</b><small>۲ چک نزدیک به سررسید</small></div><div class="ico"><svg class="i"><use href="#check"/></svg></div></div>
+      <div class="mc" style="--c:var(--red)" onclick="modal('هزینه‌ها')"><div class="t"><b>هزینه‌ها</b><small>اجاره، حقوق، قبوض و سایر هزینه‌ها</small></div><div class="ico"><svg class="i"><use href="#wallet"/></svg></div></div>
+    </div>
+  </div>
+
+  <!-- گزارش‌ها -->
+  <div class="tab" id="t-reports">
+    <div class="panel">
+      <div class="ph"><h3>خلاصه ۳۰ روز گذشته</h3><span class="chip">۳۰ روز ▾</span></div>
+      <div class="two"><div><small>جمع فروش (تومان)</small><b>۴۸۲,۰۰۰,۰۰۰</b></div><div><small>سود ناخالص</small><b class="crd">۱۳۸,۰۰۰,۰۰۰</b></div></div>
+    </div>
+    <div class="section-title plain" style="margin-top:6px">گزارش‌های فروش</div>
+    <div class="stack">
+      <div class="mc" style="--c:var(--blue)" onclick="modal('فروش بر اساس کالا')"><div class="t"><b>فروش بر اساس کالا</b><small>پرفروش‌ترین و کم‌فروش‌ترین کالاها</small></div><div class="ico"><svg class="i"><use href="#trend"/></svg></div></div>
+      <div class="mc" style="--c:var(--blue)" onclick="modal('فروش بر اساس مشتری')"><div class="t"><b>فروش بر اساس مشتری</b><small>بهترین مشتریان در بازه انتخابی</small></div><div class="ico"><svg class="i"><use href="#users"/></svg></div></div>
+      <div class="mc" style="--c:var(--green)" onclick="modal('سود و زیان')"><div class="t"><b>سود و زیان</b><small>گزارش سود فروش و هزینه‌ها</small></div><div class="ico"><svg class="i"><use href="#pie"/></svg></div></div>
+    </div>
+    <div class="section-title plain">گزارش‌های انبار و حساب‌ها</div>
+    <div class="stack">
+      <div class="mc" style="--c:var(--amber)" onclick="modal('موجودی انبار')"><div class="t"><b>موجودی انبار</b><small>موجودی و ارزش کالاها، کالاهای رو به اتمام</small></div><div class="ico"><svg class="i"><use href="#shop"/></svg></div></div>
+      <div class="mc" style="--c:var(--red)" onclick="modal('بدهکاران و بستانکاران')"><div class="t"><b>بدهکاران و بستانکاران</b><small>مانده حساب اشخاص</small></div><div class="ico"><svg class="i"><use href="#wallet"/></svg></div></div>
+      <div class="mc" style="--c:var(--slate)" onclick="modal('گردش حساب‌ها')"><div class="t"><b>گردش حساب‌ها</b><small>ریز تراکنش‌های صندوق و بانک</small></div><div class="ico"><svg class="i"><use href="#list"/></svg></div></div>
+    </div>
+  </div>
+
+  </div>
+
+  <nav class="nav">
+    <button class="on" data-t="home"><svg class="i"><use href="#grid"/></svg>پیشخوان</button>
+    <button data-t="people"><svg class="i"><use href="#users"/></svg>اشخاص</button>
+    <button data-t="products"><svg class="i"><use href="#shop"/></svg>کالاها</button>
+    <button data-t="receipts"><svg class="i"><use href="#receipt"/></svg>رسیدها</button>
+    <button data-t="finance"><svg class="i"><use href="#wallet"/></svg>امور مالی</button>
+    <button data-t="reports"><svg class="i"><use href="#report"/></svg>گزارش‌ها</button>
+  </nav>
+</div>
+
+<!-- ===== Overlays: رسید جدید و ویرایش ===== -->
+<div class="receipt-overlay" id="newReceiptScreen">
+  <button class="receipt-back" onclick="closeNewReceipt()">➜</button>
+  <div class="receipt-form-card">
+    <div class="receipt-form-title">رسید پذیرش تعمیرات جدید</div>
+    <div class="receipt-date-grid">
+      <div class="receipt-input"><label>تاریخ دریافت</label><input id="newReceiptDate" type="text" placeholder="تاریخ دریافت"></div>
+      <div class="receipt-input"><label>موعد تحویل</label><input id="newReceiptDue" type="text" placeholder="موعد تحویل"></div>
+    </div>
+    <div class="receipt-separator"></div>
+    <div class="receipt-input"><label>نام مشتری</label><input id="newReceiptCustomer" placeholder="نام و نام خانوادگی"></div>
+    <div class="receipt-input"><label>شماره تلفن</label><input id="newReceiptPhone" type="tel" placeholder="09xxxxxxxxx"></div>
+    <div class="receipt-separator"></div>
+    <div class="receipt-items-heading">دستگاه‌ها و خدمات این رسید</div>
+    <div id="receiptDeviceList"></div>
+    <button type="button" class="receipt-add-device" onclick="addReceiptDevice()">＋ افزودن وسیله دیگر</button>
+    <div class="receipt-total-line"><span>جمع کل هزینه‌ها</span><strong id="receiptGrandTotal">۰ تومان</strong></div>
+    <div class="receipt-separator"></div>
+    <div class="receipt-input"><label>مبلغ پرداخت‌شده (تومان)</label><input id="newReceiptPaid" type="number" placeholder="0"></div>
+    <button class="action" style="width:100%;margin-top:18px" onclick="saveNewReceipt()">ثبت رسید</button>
+  </div>
+</div>
+
+<div class="receipt-overlay" id="editReceiptScreen">
+  <button class="receipt-back" onclick="closeEditReceipt()">➜</button>
+  <div class="receipt-form-card">
+    <div class="edit-receipt-title">ویرایش رسید پذیرش</div>
+    <div class="edit-receipt-number">شماره رسید: <span id="editReceiptNumberLabel"></span></div>
+    <input type="hidden" id="editReceiptNumber">
+    <div class="receipt-date-grid">
+      <div class="receipt-input"><label>تاریخ دریافت</label><input id="editReceiptDate" type="text"></div>
+      <div class="receipt-input"><label>موعد تحویل</label><input id="editReceiptDue" type="text"></div>
+    </div>
+    <div class="receipt-separator"></div>
+    <div class="receipt-input"><label>نام مشتری</label><input id="editReceiptCustomer"></div>
+    <div class="receipt-input"><label>شماره تلفن</label><input id="editReceiptPhone" type="tel"></div>
+    <div class="receipt-separator"></div>
+    <div class="receipt-items-heading">دستگاه‌ها و خدمات این رسید</div>
+    <div id="editDeviceList"></div>
+    <button type="button" class="receipt-add-device" onclick="addEditDevice()">＋ افزودن وسیله دیگر</button>
+    <div class="receipt-total-line"><span>جمع کل هزینه‌ها</span><strong id="editReceiptGrandTotal">۰ تومان</strong></div>
+    <div class="receipt-separator"></div>
+    <div class="receipt-input"><label>مبلغ پرداخت‌شده (تومان)</label><input id="editReceiptPaid" type="number" min="0"></div>
+    <div class="edit-receipt-actions">
+      <button type="button" class="delete" onclick="deleteReceipt()">حذف</button>
+      <button type="button" class="cancel" onclick="closeEditReceipt()">انصراف</button>
+      <button type="button" class="save" onclick="updateReceipt()">ذخیره تغییرات</button>
+    </div>
+  </div>
+</div>
+
+<!-- modal عمومی -->
+<div class="modalback" id="mb" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="mt">ثبت اطلاعات</h3>
+    <div class="field"><label>نام یا عنوان</label><input placeholder="وارد کنید"></div>
+    <div class="field"><label>مبلغ یا توضیحات</label><input placeholder="در صورت نیاز"></div>
+    <div class="field"><label>یادداشت</label><textarea rows="2" placeholder="توضیحات تکمیلی"></textarea></div>
+    <button class="action" onclick="alert('این فرم نمایشی است و هنوز ذخیره دائمی ندارد.');closeModal()">ثبت آزمایشی</button>
+    <button class="action" style="background:#e2e6e9;color:#34495a;margin-top:7px" onclick="closeModal()">انصراف</button>
+  </div>
+</div>
+
+<script>
+/* ---------- ناوبری ---------- */
+function go(t){
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id==='t-'+t));
+  document.getElementById('scroll').scrollTop=0;
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{c.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+
+/* ---------- modal ---------- */
+function modal(title){document.getElementById('mt').textContent=title;document.getElementById('mb').classList.add('show')}
+function closeModal(){document.getElementById('mb').classList.remove('show')}
+
+/* ---------- لایه ذخیره‌سازی مقاوم ---------- */
+const MEM = { receipts: null };
+function storageAvailable(){
+  try{ const k='__t__'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }catch(e){ return false; }
+}
+const HAS_LS = storageAvailable();
+
+function readReceipts(){
+  if(!HAS_LS){
+    if(!MEM.receipts) MEM.receipts = SEED_RECEIPTS.slice();
+    return MEM.receipts;
+  }
+  try{
+    const raw = localStorage.getItem('repairReceipts');
+    if(raw){
+      const arr = JSON.parse(raw);
+      if(Array.isArray(arr) && arr.length) return arr;
+    }
+  }catch(e){}
+  const seed = SEED_RECEIPTS.slice();
+  try{ localStorage.setItem('repairReceipts', JSON.stringify(seed)); }catch(e){}
+  return seed;
+}
+function writeReceipts(all){
+  if(!HAS_LS){ MEM.receipts = all; return; }
+  try{ localStorage.setItem('repairReceipts', JSON.stringify(all)); }catch(e){ MEM.receipts = all; }
+}
+
+/* ---------- داده نمونه ---------- */
+const SEED_RECEIPTS = [
+  {number:1854,name:'عباسی',phone:'09114588472',order:'موزر',date:'۱۴۰۵/۹/۲۴',due:'',status:'done',devices:[{order:'موزر',problem:'',notes:'',accessories:'',cost:0}],total:0,paid:0},
+  {number:1853,name:'قلی‌نژاد',phone:'09014945504',order:'شتاور سرمه‌ای مک استایلر',date:'۱۴۰۵/۱۰/۳',due:'',status:'pending',devices:[{order:'شتاور سرمه‌ای مک استایلر',problem:'',notes:'',accessories:'',cost:0}],total:0,paid:0},
+  {number:1852,name:'پیام نتاج',phone:'09119125750',order:'خط زن VGR مدل V-2',date:'۱۴۰۵/۱۰/۳',due:'',status:'closed',devices:[{order:'خط زن VGR مدل V-2',problem:'',notes:'',accessories:'',cost:0}],total:0,paid:0},
+  {number:1851,name:'حسین یاس',phone:'+989117409809',order:'شتاور خط زن دی اس پی 7000',date:'۱۴۰۵/۱۰/۳',due:'',status:'closed',devices:[{order:'شتاور خط زن دی اس پی 7000',problem:'',notes:'',accessories:'',cost:0}],total:0,paid:0}
+];
+
+/* ---------- رندر لیست رسیدها ---------- */
+function statusIcon(status){
+  if(status==='done') return {cls:'', ch:'✓'};
+  if(status==='pending') return {cls:'blue', ch:'◷'};
+  if(status==='closed') return {cls:'gray', ch:'⊖'};
+  return {cls:'orange', ch:'!'};
+}
+function receiptCardHtml(r){
+  const s = statusIcon(r.status);
+  return `<article class="receipt-card" data-receipt-number="${r.number}">
+    <div class="receipt-status ${s.cls}"><span>${s.ch}</span></div>
+    <div class="receipt-meta"><span>${r.number}</span><span class="date">${r.date||''}</span></div>
+    <div class="receipt-info">
+      <b>${r.name||''}</b>
+      <span class="phone">${r.phone||''}</span>
+      <div class="device">${r.order||''}</div>
+    </div>
+  </article>`;
+}
+function renderReceiptList(){
+  const all = readReceipts();
+  const list = document.getElementById('receiptList');
+  if(!list) return;
+  list.innerHTML = all.slice().sort((a,b)=>Number(b.number)-Number(a.number)).map(receiptCardHtml).join('');
+  bindReceiptClicks();
+}
+function bindReceiptClicks(){
+  document.querySelectorAll('#receiptList .receipt-card').forEach(card=>{
+    if(card.dataset.bound) return;
+    card.dataset.bound='1';
+    card.addEventListener('click',()=>openEditReceipt(Number(card.dataset.receiptNumber)));
+  });
+}
+
+/* ---------- فرم رسید جدید ---------- */
+function addReceiptDevice(name='',problem='',cost=''){
+  const list=document.getElementById('receiptDeviceList');
+  const card=document.createElement('div'); card.className='receipt-device-card';
+  card.innerHTML=`<div class="receipt-device-top">
+    <button type="button" class="receipt-device-title" onclick="toggleReceiptDevice(this)">
+      <span class="chevron">▼</span><span class="device-title-text">وسیله جدید</span>
+    </button>
+    <button type="button" class="device-remove" onclick="removeReceiptDevice(this)">حذف</button>
+  </div>
+  <div class="receipt-device-fields">
+    <div class="receipt-input"><label>نام سفارش / وسیله</label><input class="device-name" placeholder="مثلاً خط زن VGR" value="${name}" oninput="updateReceiptDeviceTitle(this)"></div>
+    <div class="receipt-input"><label>مشکل دستگاه</label><textarea class="device-problem" placeholder="مثلاً خرابی باتری">${problem}</textarea></div>
+    <div class="receipt-input"><label>توضیحات و نکات مهم</label><textarea class="device-notes"></textarea></div>
+    <div class="receipt-input"><label>لوازم همراه</label><input class="device-accessories" placeholder="مثلاً شارژر، آداپتور، کیف و ..."></div>
+    <div class="receipt-input"><label>هزینه (تومان)</label><input class="device-cost" type="number" min="0" value="${cost}" oninput="updateReceiptGrandTotal()"></div>
+    <div class="receipt-device-actions"><button type="button" class="receipt-device-save" onclick="saveReceiptDevice(this)">ثبت این وسیله</button></div>
+  </div>`;
+  list.appendChild(card); updateReceiptGrandTotal();
+}
+function updateReceiptDeviceTitle(input){
+  const card=input.closest('.receipt-device-card');
+  card.querySelector('.device-title-text').textContent=input.value.trim()||'وسیله جدید';
+}
+function toggleReceiptDevice(btn){
+  const card=btn.closest('.receipt-device-card');
+  const fields=card.querySelector('.receipt-device-fields');
+  const closed=fields.style.display==='none';
+  fields.style.display=closed?'block':'none';
+  btn.querySelector('.chevron').textContent=closed?'▼':'◀';
+}
+function saveReceiptDevice(btn){
+  const card=btn.closest('.receipt-device-card');
+  const name=card.querySelector('.device-name').value.trim();
+  if(!name){alert('ابتدا نام وسیله را وارد کن.');card.querySelector('.device-name').focus();return}
+  card.querySelector('.device-title-text').textContent=name;
+  card.querySelector('.receipt-device-fields').style.display='none';
+  card.querySelector('.chevron').textContent='◀';
+}
+function removeReceiptDevice(btn){
+  const card=btn.closest('.receipt-device-card');
+  const parent=card.parentElement;
+  card.remove();
+  if(parent && parent.id==='receiptDeviceList') updateReceiptGrandTotal();
+  if(parent && parent.id==='editDeviceList') updateEditGrandTotal();
+}
+function updateReceiptGrandTotal(){
+  const sum=[...document.querySelectorAll('#receiptDeviceList .device-cost')].reduce((a,x)=>a+(Number(x.value)||0),0);
+  const el=document.getElementById('receiptGrandTotal');
+  if(el) el.textContent=sum.toLocaleString('fa-IR')+' تومان';
+  return sum;
+}
+function openNewReceipt(){
+  document.getElementById('newReceiptScreen').classList.add('show');
+  if(!document.querySelector('#receiptDeviceList .receipt-device-card')) addReceiptDevice();
+}
+function closeNewReceipt(){document.getElementById('newReceiptScreen').classList.remove('show')}
+function nextReceiptNumber(){
+  const all=readReceipts();
+  const max=all.reduce((m,r)=>Math.max(m,Number(r.number)||0),1854);
+  return max+1;
+}
+function saveNewReceipt(){
+  const name=document.getElementById('newReceiptCustomer').value.trim();
+  const phone=document.getElementById('newReceiptPhone').value.trim();
+  const devices=[...document.querySelectorAll('#receiptDeviceList .receipt-device-card')].map(c=>({
+    order:c.querySelector('.device-name').value.trim(),
+    problem:c.querySelector('.device-problem').value.trim(),
+    notes:c.querySelector('.device-notes').value.trim(),
+    accessories:c.querySelector('.device-accessories').value.trim(),
+    cost:Number(c.querySelector('.device-cost').value)||0
+  }));
+  if(!name||!phone||!devices.length||devices.some(d=>!d.order)){
+    alert('نام مشتری، شماره تلفن و نام تمام وسیله‌ها را وارد کن.'); return;
+  }
+  const n=nextReceiptNumber();
+  const all=readReceipts();
+  all.push({
+    number:n, name, phone,
+    order:devices.map(d=>d.order).join('، '),
+    date:document.getElementById('newReceiptDate').value||'امروز',
+    due:document.getElementById('newReceiptDue').value,
+    devices,
+    total:devices.reduce((a,d)=>a+d.cost,0),
+    paid:Number(document.getElementById('newReceiptPaid').value)||0,
+    status:'pending'
+  });
+  writeReceipts(all);
+  renderReceiptList();
+  alert('رسید شماره '+n+' ذخیره شد و در لیست قابل ویرایش است.');
+  document.querySelectorAll('#newReceiptScreen input,#newReceiptScreen textarea').forEach(x=>x.value='');
+  document.getElementById('receiptDeviceList').innerHTML='';
+  updateReceiptGrandTotal();
+  closeNewReceipt();
+}
+
+/* ---------- ویرایش رسید ---------- */
+function openEditReceipt(n){
+  const all=readReceipts();
+  const r=all.find(x=>Number(x.number)===Number(n));
+  if(!r){alert('رسید پیدا نشد.');return}
+  document.getElementById('editReceiptNumber').value=r.number;
+  document.getElementById('editReceiptNumberLabel').textContent=r.number;
+  document.getElementById('editReceiptCustomer').value=r.name||'';
+  document.getElementById('editReceiptPhone').value=r.phone||'';
+  document.getElementById('editReceiptDate').value=r.date||'';
+  document.getElementById('editReceiptDue').value=r.due||'';
+  document.getElementById('editReceiptPaid').value=r.paid||0;
+
+  const list=document.getElementById('editDeviceList');
+  list.innerHTML='';
+  (r.devices && r.devices.length ? r.devices : [{order:r.order||'',problem:'',notes:'',accessories:'',cost:0}])
+    .forEach(d=>addEditDevice(d));
+  document.getElementById('editReceiptScreen').classList.add('show');
+}
+function closeEditReceipt(){document.getElementById('editReceiptScreen').classList.remove('show')}
+function addEditDevice(d={}){
+  const list=document.getElementById('editDeviceList');
+  const card=document.createElement('div'); card.className='receipt-device-card';
+  card.innerHTML=`
+    <div class="receipt-device-top">
+      <button type="button" class="receipt-device-title" onclick="toggleReceiptDevice(this)">
+        <span class="chevron">▼</span>
+        <span class="device-title-text">${(d.order||'وسیله جدید')}</span>
+      </button>
+      <button type="button" class="device-remove" onclick="removeReceiptDevice(this)">حذف</button>
+    </div>
+    <div class="receipt-device-fields">
+      <div class="receipt-input"><label>نام سفارش / وسیله</label>
+        <input class="device-name" value="${d.order||''}" oninput="updateReceiptDeviceTitle(this)"></div>
+      <div class="receipt-input"><label>مشکل دستگاه</label>
+        <textarea class="device-problem">${d.problem||''}</textarea></div>
+      <div class="receipt-input"><label>توضیحات و نکات مهم</label>
+        <textarea class="device-notes">${d.notes||''}</textarea></div>
+      <div class="receipt-input"><label>لوازم همراه</label>
+        <input class="device-accessories" value="${d.accessories||''}"></div>
+      <div class="receipt-input"><label>هزینه (تومان)</label>
+        <input class="device-cost" type="number" min="0" value="${d.cost||0}" oninput="updateEditGrandTotal()"></div>
+      <div class="receipt-device-actions">
+        <button type="button" class="receipt-device-save" onclick="saveReceiptDevice(this)">ثبت این وسیله</button>
+      </div>
+    </div>`;
+  list.appendChild(card);
+  updateEditGrandTotal();
+}
+function updateEditGrandTotal(){
+  const sum=[...document.querySelectorAll('#editDeviceList .device-cost')].reduce((a,x)=>a+(Number(x.value)||0),0);
+  const el=document.getElementById('editReceiptGrandTotal');
+  if(el) el.textContent=sum.toLocaleString('fa-IR')+' تومان';
+  return sum;
+}
+function updateReceipt(){
+  const n=Number(document.getElementById('editReceiptNumber').value);
+  const name=document.getElementById('editReceiptCustomer').value.trim();
+  const phone=document.getElementById('editReceiptPhone').value.trim();
+  const devices=[...document.querySelectorAll('#editDeviceList .receipt-device-card')].map(c=>({
+    order:c.querySelector('.device-name').value.trim(),
+    problem:c.querySelector('.device-problem').value.trim(),
+    notes:c.querySelector('.device-notes').value.trim(),
+    accessories:c.querySelector('.device-accessories').value.trim(),
+    cost:Number(c.querySelector('.device-cost').value)||0
+  }));
+  if(!name||!phone||!devices.length||devices.some(d=>!d.order)){
+    alert('نام مشتری، شماره تلفن و نام تمام وسیله‌ها را وارد کن.'); return;
+  }
+  const all=readReceipts();
+  const idx=all.findIndex(x=>Number(x.number)===n);
+  if(idx<0){alert('رسید پیدا نشد.');return}
+  all[idx]={
+    ...all[idx],
+    name, phone, devices,
+    order:devices.map(d=>d.order).join('، '),
+    date:document.getElementById('editReceiptDate').value,
+    due:document.getElementById('editReceiptDue').value,
+    total:devices.reduce((a,d)=>a+d.cost,0),
+    paid:Number(document.getElementById('editReceiptPaid').value)||0
+  };
+  writeReceipts(all);
+  renderReceiptList();
+  closeEditReceipt();
+  alert('رسید شماره '+n+' با موفقیت ویرایش شد.');
+}
+function deleteReceipt(){
+  const n=Number(document.getElementById('editReceiptNumber').value);
+  if(!confirm('رسید شماره '+n+' حذف شود؟')) return;
+  const all=readReceipts().filter(x=>Number(x.number)!==n);
+  writeReceipts(all);
+  renderReceiptList();
+  closeEditReceipt();
+}
+
+/* ---------- راه‌اندازی ---------- */
+renderReceiptList();
+</script>
+</body>
+</html>
